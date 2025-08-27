@@ -201,7 +201,7 @@ export default function FrontendLogistica() {
     <div className="min-h-screen bg-gray-50">
       <header className="sticky top-0 z-10 bg-white/80 backdrop-blur border-b">
         <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
-          <h1 className="text-2xl font-bold">📦 Logística – Frontend</h1>
+          <h1 className="text-2xl font-bold">📦 LogísticaReversa</h1>
           <div className="text-sm">
             <span className={`inline-flex items-center gap-2 px-3 py-1 rounded-2xl border ${conectado ? 'border-green-500' : 'border-red-400'}`}> 
               <span className={`h-2 w-2 rounded-full ${conectado ? 'bg-green-500' : 'bg-red-400'}`}></span>
@@ -343,63 +343,6 @@ export default function FrontendLogistica() {
             </table>
           </div>
         </section>
-      {/* Consultar Movimentações */}
-<section className="bg-white rounded-2xl shadow p-4">
-  <h2 className="text-lg font-semibold mb-3">📑 Consultar movimentações</h2>
-  <div className="grid md:grid-cols-4 gap-3 items-end">
-    <div>
-      <label className="text-sm text-gray-600">ID</label>
-      <input value={filtroId} onChange={(e) => setFiltroId(e.target.value)} className="w-full border rounded-xl p-2" placeholder="ex.: 12" />
-    </div>
-    <div>
-      <label className="text-sm text-gray-600">EAN</label>
-      <input value={filtroEAN} onChange={(e) => setFiltroEAN(e.target.value)} className="w-full border rounded-xl p-2" placeholder="ex.: 7891234567890" />
-    </div>
-    <div>
-      <label className="text-sm text-gray-600">Material</label>
-      <input value={filtroMaterial} onChange={(e) => setFiltroMaterial(e.target.value)} className="w-full border rounded-xl p-2" placeholder="ex.: 8517681" />
-    </div>
-    <div>
-      <button onClick={buscarMovimentacoes} className="w-full px-4 py-2 rounded-xl bg-gray-900 text-white hover:opacity-90 disabled:opacity-60" disabled={carregandoMovs}>
-        {carregandoMovs ? 'Carregando...' : 'Buscar'}
-      </button>
-    </div>
-  </div>
-
-  <div className="mt-4 overflow-auto border rounded-xl">
-    <table className="min-w-full text-sm">
-      <thead className="bg-gray-100">
-        <tr>
-          {movs.length > 0 &&
-            Object.keys(movs[0]).map((coluna) => (
-              <th key={coluna} className="text-left p-2">
-                {coluna}
-              </th>
-            ))}
-        </tr>
-      </thead>
-      <tbody>
-        {movs.length === 0 && (
-          <tr>
-            <td colSpan={10} className="p-4 text-center text-gray-500">
-              Nenhuma movimentação carregada.
-            </td>
-          </tr>
-        )}
-        {movs.map((m, idx) => (
-          <tr key={idx} className="border-t">
-            {Object.values(m).map((valor, i) => (
-              <td key={i} className="p-2">
-                {String(valor)}
-              </td>
-            ))}
-          </tr>
-        ))}
-      </tbody>
-    </table>
-  </div>
-</section>
-
       </main>
 
       {/* Toast */}
